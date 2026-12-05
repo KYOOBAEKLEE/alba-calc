@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 주휴수당 계산기 · 시급 · 알바 월급 계산 (최저임금 10,700원 반영)</title>
+<meta name="description" content="2027년 최저임금 10,700원 기준 주휴수당, 주급, 알바 월급을 바로 계산합니다. 주 15시간 주휴 조건, 월 209시간 환산, 3.3% 공제 후 실수령액, 월급으로 시급 역산과 최저임금 미달 확인까지 무료.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/alba-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 주휴수당·시급·알바 월급 계산기">
+<meta property="og:description" content="최저임금 10,700원 반영. 하루 몇 시간, 주 며칠만 넣으면 주휴수당과 월급이 바로 나옵니다.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/alba-calc/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=number] { width:100%; font-size:1.1rem; padding:10px; border:1px solid #d0d7de; border-radius:8px; }
+  .row { display:flex; gap:8px; }
+  .row > div { flex:1; }
+  button { font-size:.9rem; padding:6px 10px; margin:6px 6px 0 0; border:1px solid var(--c); color:var(--c); background:#fff; border-radius:16px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td { padding:8px 4px; border-bottom:1px solid #eaeef2; }
+  td:last-child { text-align:right; font-weight:600; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .msg { margin-top:10px; font-weight:600; }
+  .warn { color:var(--warn); } .ok { color:var(--ok); }
+  .sub { color:#59636e; font-size:.9rem; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>2027 주휴수당 · 시급 · 알바 월급 계산기</h1>
+<p class="sub">2027년 1월 1일부터 적용되는 최저임금 <b>시간당 10,700원</b>(2026년 10,320원)을 반영했습니다.</p>
+
+<section class="card" aria-label="월급 계산">
+  <label for="wage">시급 (원)</label>
+  <input id="wage" type="number" inputmode="numeric" min="0" step="10" value="10700">
+  <button type="button" data-wage="10700">2027 최저 10,700원</button>
+  <button type="button" data-wage="10320">2026 최저 10,320원</button>
+  <div class="row">
+    <div><label for="day">하루 근무시간</label><input id="day" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8"></div>
+    <div><label for="days">주 근무일수</label><input id="days" type="number" inputmode="numeric" min="1" max="7" step="1" value="5"></div>
+  </div>
+  <label><input id="tax" type="checkbox"> 3.3% 공제 후 금액도 보기 (프리랜서·사업소득)</label>
+  <table id="out"></table>
+  <div id="msg" class="msg"></div>
+</section>
+
+<section class="card" aria-label="월급으로 시급 역산">
+  <h2 style="margin-top:0">월급으로 시급 확인하기</h2>
+  <div class="row">
+    <div><label for="rMonth">세전 월급 (원)</label><input id="rMonth" type="number" inputmode="numeric" min="0" step="1000" value="2100000"></div>
+    <div><label for="rWeek">주 근무시간</label><input id="rWeek" type="number" inputmode="decimal" min="1" max="40" step="0.5" value="40"></div>
+  </div>
+  <div id="rOut" class="msg"></div>
+</section>
+
+<article>
+<h2>주휴수당이란?</h2>
+<p>주휴수당은 일주일 동안 정해진 근무일을 모두 나온 근로자에게 쉬는 날 하루치 임금을 더 주는 제도입니다. 근로기준법 제55조에 따라 <b>1주 소정근로시간이 15시간 이상</b>이면 아르바이트, 단기 근로자, 5인 미만 사업장 근로자 모두 받을 수 있습니다. 주 15시간 미만이면 주휴수당이 생기지 않습니다. 또 그 주에 정해진 근무일에 결근이 있으면 그 주의 주휴수당은 받지 못할 수 있습니다.</p>
+
+<h2>계산 방법</h2>
+<p><b>주휴시간 = 주 근무시간 ÷ 40 × 8</b> 입니다. 주 40시간을 넘게 일해도 주휴시간은 최대 8시간입니다. 예를 들어 하루 5시간씩 주 3일(주 15시간) 일하면 주휴시간은 15 ÷ 40 × 8 = 3시간이고, 2027년 최저임금 기준 주휴수당은 3 × 10,700원 = 32,100원입니다.</p>
+<p><b>월 환산 시간 = (주 근무시간 + 주휴시간) × 365 ÷ 7 ÷ 12</b> 입니다. 한 달은 평균 약 4.345주이기 때문입니다. 주 40시간이면 (40 + 8) × 4.345 ≈ 208.6시간이라서 정부는 이를 반올림한 <b>209시간</b>을 기준으로 씁니다. 그래서 2027년 최저 월급은 10,700원 × 209시간 = <b>2,236,300원</b>, 2026년은 2,156,880원으로 한 달에 79,420원이 오릅니다. 이 계산기도 같은 방식으로 월 시간을 반올림해서 계산합니다.</p>
+
+<h2>3.3% 공제는 무엇인가요?</h2>
+<p>근로계약 대신 사업소득(프리랜서)으로 처리하는 곳은 지급액의 3%를 소득세로, 그 소득세의 10%를 지방소득세로 떼고 줍니다. 합쳐서 3.3%입니다. 이렇게 떼인 세금은 다음 해 5월 종합소득세 신고 때 정산해서 일부를 돌려받는 경우가 많습니다. 4대보험에 가입한 근로자라면 3.3% 대신 국민연금, 건강보험, 고용보험료가 빠집니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<p><b>Q. 주 14시간만 일하게 하는 건 왜 그런가요?</b><br>주 15시간 미만이면 주휴수당과 퇴직금, 연차휴가 의무가 생기지 않기 때문입니다. 근로시간을 정할 때 이 기준을 확인하세요.</p>
+<p><b>Q. 수습 기간에는 최저임금보다 적게 받나요?</b><br>1년 이상 계약한 근로자는 수습 3개월 동안 최저임금의 90%까지 줄 수 있습니다. 다만 단순 노무 직종은 감액할 수 없고, 1년 미만 계약도 감액할 수 없습니다.</p>
+<p><b>Q. 주 40시간을 넘게 일하면요?</b><br>40시간을 넘는 시간은 연장근로입니다. 5인 이상 사업장이면 통상임금의 1.5배를 받아야 합니다. 이 계산기는 주 40시간까지의 기본급과 주휴수당을 계산합니다.</p>
+<p><b>Q. 내 월급이 최저임금보다 적은지 어떻게 확인하나요?</b><br>위의 "월급으로 시급 확인하기"에 세전 월급과 주 근무시간을 넣으면 주휴시간을 포함한 환산 시급이 나오고, 2027년 최저임금 미달 여부를 알려 줍니다. 식대처럼 최저임금에 들어가지 않는 항목은 빼고 넣어야 정확합니다.</p>
+</article>
+
+<footer>
+  기준: 2027년 최저임금 시간급 10,700원(고용노동부 고시 2026-08-05), 2026년 10,320원. 이 계산기는 참고용이며 실제 지급액은 근로계약, 결근, 수당 구성에 따라 다를 수 있습니다.
+</footer>
+</main>
+<script src="calc.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+var hrs = function (n) { return (Math.round(n * 100) / 100) + '시간'; };
+
+function render() {
+  var wage = +$('wage').value, week = +$('day').value * +$('days').value;
+  var out = $('out'), msg = $('msg');
+  if (!(wage > 0) || !(week > 0)) { out.innerHTML = ''; msg.textContent = '시급과 근무시간을 입력하세요.'; msg.className = 'msg warn'; return; }
+  if (week > 40) { out.innerHTML = ''; msg.textContent = '주 ' + week + '시간: 40시간 초과분은 연장근로라 여기서는 주 40시간까지만 계산합니다.'; msg.className = 'msg warn'; return; }
+  var r = calcPay(wage, week), r26 = calcPay(MIN_WAGE[2026], week);
+  var rows = [
+    ['주 근무시간', hrs(week)],
+    ['주휴시간', hrs(r.holidayHours) + (week < 15 ? ' (주 15시간 미만)' : '')],
+    ['주휴수당 (1주)', won(r.holidayPay)],
+    ['주급 (주휴 포함)', won(r.weekPay)],
+    ['월 환산 시간', r.monthHours + '시간'],
+    ['예상 월급 (세전)', won(r.monthPay), 'big']
+  ];
+  if ($('tax').checked) { var t = after33(r.monthPay); rows.push(['3.3% 공제 (' + won(t.income + t.local) + ')', won(t.net)]); }
+  out.innerHTML = rows.map(function (x) { return '<tr' + (x[2] ? ' class="big"' : '') + '><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('');
+  if (wage < MIN_WAGE[2027]) { msg.textContent = '2027년 최저임금(10,700원)보다 ' + won(MIN_WAGE[2027] - wage) + ' 낮습니다. 2027년 1월부터는 위법입니다.'; msg.className = 'msg warn'; }
+  else { msg.textContent = '2027년 최저임금 이상입니다. 같은 조건의 2026년 최저임금 월급보다 ' + won(r.monthPay - r26.monthPay) + ' 많습니다.'; msg.className = 'msg ok'; }
+}
+
+function renderReverse() {
+  var m = +$('rMonth').value, w = +$('rWeek').value, o = $('rOut');
+  if (!(m > 0) || !(w > 0) || w > 40) { o.textContent = '월급과 주 근무시간(40시간 이하)을 입력하세요.'; o.className = 'msg warn'; return; }
+  var h = hourlyFromMonth(m, w);
+  var ok = h >= MIN_WAGE[2027];
+  o.textContent = '월 ' + monthHours(w) + '시간 기준 환산 시급 ' + won(h) + ' → 2027년 최저임금 ' + (ok ? '이상입니다.' : '미달입니다 (월 ' + won(MIN_WAGE[2027] * monthHours(w) - m) + ' 부족).');
+  o.className = 'msg ' + (ok ? 'ok' : 'warn');
+}
+
+document.querySelectorAll('[data-wage]').forEach(function (b) { b.onclick = function () { $('wage').value = b.dataset.wage; render(); }; });
+['wage', 'day', 'days', 'tax'].forEach(function (id) { $(id).addEventListener('input', render); });
+['rMonth', 'rWeek'].forEach(function (id) { $(id).addEventListener('input', renderReverse); });
+render(); renderReverse();
+</script>
+</body>
+</html>
