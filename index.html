@@ -50,8 +50,8 @@
     <div><label for="days">주 근무일수</label><input id="days" type="number" inputmode="numeric" min="1" max="7" step="1" value="5"></div>
   </div>
   <label><input id="tax" type="checkbox"> 3.3% 공제 후 금액도 보기 (프리랜서·사업소득)</label>
-  <table id="out"></table>
-  <div id="msg" class="msg"></div>
+  <table id="out"><tbody><tr><td>주 근무시간</td><td>40시간</td></tr><tr><td>주휴시간</td><td>8시간</td></tr><tr><td>주휴수당 (1주)</td><td>85,600원</td></tr><tr><td>주급 (주휴 포함)</td><td>513,600원</td></tr><tr><td>월 환산 시간</td><td>209시간</td></tr><tr class="big"><td>예상 월급 (세전)</td><td>2,236,300원</td></tr></tbody></table>
+  <div id="msg" class="msg">2027년 최저임금 이상입니다. 같은 조건의 2026년 최저임금 월급보다 79,420원 많습니다.</div>
 </section>
 
 <section class="card" aria-label="월급으로 시급 역산">
@@ -60,7 +60,7 @@
     <div><label for="rMonth">세전 월급 (원)</label><input id="rMonth" type="number" inputmode="numeric" min="0" step="1000" value="2100000"></div>
     <div><label for="rWeek">주 근무시간</label><input id="rWeek" type="number" inputmode="decimal" min="1" max="40" step="0.5" value="40"></div>
   </div>
-  <div id="rOut" class="msg"></div>
+  <div id="rOut" class="msg">월 209시간 기준 환산 시급 10,048원 → 2027년 최저임금 미달입니다 (월 136,300원 부족).</div>
 </section>
 
 <a href="https://kyoobaeklee.github.io/salary-calc/" style="display:block;background:#fff;border:1px solid #1f6feb;border-radius:12px;padding:12px 16px;color:#1f6feb;font-weight:600;text-decoration:none">정규직 월급이라면 → 2027 연봉 실수령액 계산기 (국민연금 10% 반영)</a>
