@@ -21,8 +21,9 @@ function calcPay(wage, weekHours) {
   };
 }
 
-function after33(pay) {
-  var income = Math.floor(pay * 0.03 / 10) * 10;
+// 사업소득 원천징수: 2026년 지급분까지 3%, 2027-01-01 지급분부터 2%(2026-12-02 국회 통과). 지방소득세는 그 10%
+function after33(pay, rate) {
+  var income = Math.floor(pay * (rate === 0.02 ? 2 : 3) / 1000) * 10;
   var local = Math.floor(income * 0.1 / 10) * 10;
   return { income: income, local: local, net: pay - income - local };
 }
